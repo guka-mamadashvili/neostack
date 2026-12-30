@@ -59,3 +59,30 @@ test('renders localized catalog, project and contact routes',async({page},info)=
   await expect(page.getByRole('heading',{name:'This page could not be found.'})).toBeVisible();
   expect([200,404]).toContain(notFound?.status());
 });
+
+test('keeps Georgian section headings readable and words together',async({page},info)=>{
+  for (const section of ['about','services','projects','industries','partners','contact']) {
+    await page.goto('/ka/'+section);
+    const heading=page.getByRole('heading',{level:1});
+    await expect(heading).toBeVisible();
+    await page.evaluate(()=>document.fonts.ready);
+    for (const width of [320,390,768,1536,1920]) {
+      await page.setViewportSize({width,height:900});
+      const layout=await heading.evaluate(element=>{
+        const text=element.firstChild;
+        if (!text || text.nodeType!==Node.TEXT_NODE) throw new Error('Section title text is missing');
+        const wordRange=document.createRange();
+        const splitWords=Array.from((text.textContent??'').matchAll(/\S+/g)).filter(word=>{
+          wordRange.setStart(text,word.index);
+          wordRange.setEnd(text,word.index+word[0].length);
+          return wordRange.getClientRects().length>1;
+        }).map(word=>word[0]);
+        return {splitWords,fontSize:parseFloat(getComputedStyle(element).fontSize),overflow:element.scrollWidth>element.clientWidth};
+      });
+      expect(layout.splitWords,`${section} at ${width}px`).toEqual([]);
+      expect(layout.overflow,`${section} at ${width}px`).toBe(false);
+      expect(layout.fontSize).toBeLessThanOrEqual(68);
+      if (width===390 || width===1536) await page.locator('.section-hero').screenshot({path:info.outputPath(`${section}-${width}.png`)});
+    }
+  }
+});

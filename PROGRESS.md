@@ -11,5 +11,7 @@
 - [x] R2 preview-origin CORS preflight and browser upload, delivery and referenced-deletion checks
 - [x] Mobile Lighthouse verification and layout checks across ten viewport widths and three locales
 - [x] Production build, lint, strict type checking, five unit tests and six Playwright workflows
-- [ ] Production migration, verified business content and administrator bootstrap
-- [ ] Production launch approval, final domain and indexing
+- [x] In-editor image cropping with browser coverage for R2 uploads, original preservation and project galleries
+- [x] Protected crop preview with its own Neon branch and verified R2 CORS
+- [x] Live administrator sign-in verified on www.neostack.ge
+- [ ] Dedicated production Neon branch migration and approved content cutover

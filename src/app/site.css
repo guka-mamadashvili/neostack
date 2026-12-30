@@ -122,7 +122,7 @@ html[lang="ru"] .hero h1 {font-size:clamp(50px,5.3vw,96px)}
 .editorial-section {padding-block:clamp(64px,8vw,136px)}
 .capabilities,.sectors {display:grid;grid-template-columns:.83fr 1.17fr;gap:clamp(32px,8vw,124px)}
 .section-intro h2,.section-heading-row h2,.editorial-section h2,.contact-band h2 {font-size:clamp(36px,4.3vw,72px);line-height:1.03;margin:16px 0}
-html[lang="ka"] :is(.editorial-section h2,.contact-band h2,.section-hero h1) {letter-spacing:-.045em;line-height:1.17}
+html[lang="ka"] :is(.editorial-section h2,.contact-band h2) {letter-spacing:-.045em;line-height:1.17}
 .section-intro p,.feature-project p,.contact-band p,.section-hero p {color:var(--muted);max-width:48ch;font-size:clamp(15px,1.25vw,18px);line-height:1.65}
 .text-link {display:inline-flex;align-items:center;gap:12px;margin-top:17px;border-bottom:1px solid var(--line);padding-bottom:7px;font-weight:750;font-size:13px}
 .text-link svg {color:var(--accent);transition:transform .2s}
@@ -160,6 +160,15 @@ html[lang="ka"] :is(.editorial-section h2,.contact-band h2,.section-hero h1) {le
 .section-hero .shell {position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(60px,8.5vw,142px)}
 .section-hero h1 {font-size:clamp(43px,7.4vw,113px);line-height:.99;max-width:13ch;margin:20px 0}
 .section-hero p {max-width:51ch;margin:0}
+html[lang="ka"] .section-hero .shell {padding-block:clamp(44px,5vw,92px)}
+html[lang="ka"] .section-hero h1 {
+  font-size:clamp(1.625rem,1rem + 2.8vw,4.25rem);
+  max-inline-size:min(100%,52rem);
+  line-height:1.17;
+  letter-spacing:-.035em;
+  overflow-wrap:break-word;
+  text-wrap:balance;
+}
 .section-mark {position:absolute;right:3%;bottom:-22%;width:44%;height:130%;color:var(--accent);opacity:.15;z-index:-1}
 .detail {padding-block:clamp(40px,6vw,100px)}
 .detail-grid,.contact-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.83fr);gap:clamp(20px,6vw,100px);align-items:start}
